@@ -6,6 +6,8 @@ data/database/*.db
 data/raw/
 data/models/*.joblib
 *.log
+AGENTS.md
+build_project.py
 .api_deps/
 .dbt_deps/
 .ml_runtime/

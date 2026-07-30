@@ -1,178 +1,195 @@
 # Revenue Intelligence Operating System
 
-Case end-to-end, sintético e auditável da **Lumina Digital**, empresa brasileira fictícia de educação online. O sistema integra aquisição, CRM, receita, lifecycle, planejamento, qualidade e recomendações executivas em uma camada determinística de Revenue Intelligence.
+[![CI](https://github.com/revopsgustavo/revenueintelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/revopsgustavo/revenueintelligence/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Dados sintéticos](https://img.shields.io/badge/dados-100%25%20sint%C3%A9ticos-0A7C86)](docs/data_privacy_note.md)
+[![Auditoria 9.0](https://img.shields.io/badge/auditoria-9.0%2F10-1F6FEB)](docs/structural_validation_report.md)
 
-## Início rápido
+Sistema end-to-end de Revenue Intelligence para transformar aquisição, CRM, vendas,
+finanças e Customer Success em decisões auditáveis de crescimento e rentabilidade.
+
+O case utiliza exclusivamente dados sintéticos da **Lumina Digital**, uma EdTech fictícia,
+e foi construído como portfólio técnico de RevOps, Analytics Engineering e Machine Learning.
+
+![Dashboard executivo](docs/screenshots/executive-view.png)
+
+## O problema
+
+Crescimento de clientes não garante crescimento saudável. Uma operação pode aumentar volume
+enquanto perde ticket, margem, qualidade de receita e capacidade de atendimento.
+
+O sistema responde a perguntas como:
+
+- Quais canais geram receita e margem, e não apenas leads?
+- Quanto da variação de receita veio de volume e quanto veio de ticket?
+- Quais clientes devem ser priorizados para retenção, renovação ou expansão?
+- O forecast supera alternativas simples?
+- Os modelos preditivos possuem sinal suficiente para orientar uma ação?
+- Os números de marketing, vendas e finanças reconciliam?
+
+## Resultados verificáveis
+
+| Evidência | Resultado |
+|---|---:|
+| Janela sintética | 730 dias |
+| Leads | 96.788 |
+| Clientes/pedidos | 10.174 |
+| Receita reconhecida líquida | R$ 19,5 milhões |
+| Pipeline | 19/19 etapas |
+| Testes automatizados | 65 aprovados |
+| Reconciliação financeira | diferença zero |
+| Atribuição | 6/6 modelos reconciliados |
+| Data Trust Score | 99,4/100 |
+| Modelos preditivos | 3 validados; 1 rejeitado |
+
+O candidato de reembolso foi rejeitado depois da remoção de leakage por não apresentar
+poder discriminatório suficiente. O resultado foi preservado no model registry e não foi
+convertido em recomendação operacional.
+
+## O que foi construído
+
+- ingestão idempotente com contrato, watermark, hash e trilha de auditoria;
+- ledger de pedidos, pagamentos, reembolsos, chargebacks, caixa e reconhecimento;
+- resolução determinística de identidade com golden truth sintética;
+- atribuição first touch, last touch, last non-direct, linear, position-based e time decay;
+- experimentos com SRM, efeito, intervalo de confiança e relevância econômica;
+- forecast walk-forward contra três baselines;
+- decomposição Shapley de volume e ticket com resíduo zero;
+- coortes com Kaplan–Meier e tratamento de censura;
+- modelos de churn, renovação e expansão com holdout temporal e calibração;
+- Customer Success Intelligence, capacidade, alertas e receita em risco;
+- API FastAPI, dashboard Streamlit, dbt, Docker e segurança multi-tenant demonstrativa.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    S["Fontes sintéticas"] --> I["Ingestão e contratos"]
+    I --> R["Raw + auditoria"]
+    S --> P["Processado + SQLite"]
+    P --> F["Ledger financeiro"]
+    P --> A["Analytics, forecast e ML"]
+    P --> C["Customer Success"]
+    F --> M["Camada semântica"]
+    A --> M
+    C --> M
+    M --> API["FastAPI"]
+    M --> UI["Streamlit"]
+    P --> DBT["dbt / PostgreSQL"]
+```
+
+Detalhes: [arquitetura](docs/architecture.md) e
+[contratos de dados](docs/data_contracts.md).
+
+## Demonstração
+
+| Visão executiva | Performance de canais |
+|---|---|
+| ![Visão executiva](docs/screenshots/dashboard.png) | ![Canais](docs/screenshots/channel-performance.png) |
+
+| Consultor de gaps | Fechamento mensal |
+|---|---|
+| ![Consultor](docs/screenshots/consultant-view.png) | ![Fechamento](docs/screenshots/monthly-closing.png) |
+
+## Execução local
+
+Requisitos: Python 3.12 e Git.
+
+```bash
+git clone git@github.com:revopsgustavo/revenueintelligence.git
+cd revenueintelligence
+python -m venv .venv
+```
+
+Ative o ambiente virtual:
 
 ```powershell
-python src/generate_data.py
-python src/consultant_gap_finder.py
-python src/ai_consultant.py
-python src/data_quality.py
-python src/reports.py
-python -m compileall src app api
+# Windows
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# Linux ou macOS
+source .venv/bin/activate
+```
+
+Instale e execute:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/run_pipeline.py
 python -m pytest
-python -m uvicorn api.main:app --reload
+```
+
+Dashboard:
+
+```bash
 python -m streamlit run app/streamlit_app.py
 ```
 
-Também é possível executar `make all`, `python scripts/run_pipeline.py` ou `docker compose up`. A API expõe documentação automática em `/docs`; o dashboard abre em [http://localhost:8501](http://localhost:8501). Endpoints não públicos exigem o cabeçalho `X-Tenant-ID: lumina_br`.
+API:
 
-## Arquitetura e governança
-
-O fluxo local usa CSV e SQLite para reprodutibilidade; Docker Compose disponibiliza PostgreSQL,
-API e dashboard com health checks e volume persistente. A IA consultiva funciona em modo mock
-rule-based e sem API externa. Três modelos de ML locais e supervisionados apoiam priorização
-de churn, renovação e expansão, com holdout temporal, calibração e registry. O challenger de
-reembolso foi rejeitado por falta de sinal discriminatório.
-Recomendações incluem evidência, hipótese, risco e método de validação. Consulte
-`docs/architecture.md`, `docs/metric_catalog.md`, `docs/ml_methodology.md` e `docs/final_audit.md`.
-
-## Customer Success Intelligence
-
-A página multipage `Customer Success Intelligence` integra onboarding, ativação, adoção, health score, churn, renovação, expansão, reativação, suporte, custo de servir, capacidade e alertas. O `AI Customer Success Analyst` usa somente funções autorizadas e não executa SQL ou escrita. A metodologia completa está em `docs/customer_success_methodology.md`.
-
-## Auditoria estrutural
-
-A validação V2 classificou o case local como **nível especialista, nota 9,0/10**, após remediação de ingestão,
-finanças, identidade, atribuição, experimentação, forecast, Data Trust, API e segurança.
-O relatório original de 5,1/10 foi preservado como histórico.
-Consulte `docs/expert_validation_v2.md`, `docs/structural_validation_report.md` e `docs/remediation_plan.md`.
-
-## Camadas profissionais adicionadas
-
-- ingestão idempotente com contratos, watermark, payload hash e auditoria;
-- ledger financeiro reconciliado entre pedido, pagamento, caixa, reconhecimento e contribuição;
-- resolução determinística de identidade com golden truth sintética;
-- seis modelos de atribuição reconciliados;
-- experimentos executados com SRM, efeito, intervalo e decisão econômica;
-- forecast que compara quatro métodos em backtest temporal;
-- três modelos preditivos validados e um challenger rejeitado, com baseline, prevenção de leakage, métricas por segmento, explicabilidade e versionamento;
-- Data Trust Score com cap para falha crítica;
-- serviço semântico compartilhado pela API e pela página Revenue Governance;
-- Dockerfile não-root, RLS demonstrativo e teste multi-tenant.
-
-## Resumo executivo
-Case sintético de Marketing Analytics e Revenue Analytics para uma EdTech digital de idiomas. O projeto conecta campanhas, creators, aulas gratuitas, CRM/WhatsApp, vendas, ativação, engajamento, retenção e expansão para apoiar decisões de investimento, corte, priorização comercial e governança de receita.
-
-O foco não é apenas dashboard. O case mostra como uma liderança de Marketing, Growth, Comercial, CX, Produto, Engenharia e Dados poderia separar volume barato de receita qualificada, acompanhar meta versus realizado e transformar gaps em hipóteses, experimentos e plano de ação.
-
-## Problema de negócio
-Crescimento digital pode parecer saudável quando leads e CPL melhoram, mas esconder piora de CAC, baixa conversão, atraso comercial, ativação fraca ou receita de menor qualidade. A liderança precisa de uma visão única para decidir onde investir, onde cortar e quais hipóteses validar no próximo fechamento.
-
-## Risco e oportunidade de receita
-- Risco: escalar canais de alto volume que não convertem em matrícula ativada.
-- Risco: comemorar receita acima da meta com CAC e payback deteriorando.
-- Oportunidade: realocar verba para canais e segmentos com melhor LTV/CAC.
-- Oportunidade: recuperar receita com CRM/WhatsApp e SLA P1.
-- Oportunidade: usar aulas gratuitas e creators como alavancas assistidas, sem afirmar causalidade.
-
-## Uso consultivo
-O projeto usa linguagem responsável: "os dados sugerem", "há indícios", "hipótese provável", "precisa ser validado" e "a evidência disponível aponta para". Não há afirmação de causa raiz confirmada.
-
-## O que o projeto entrega
-- Dados sintéticos realistas de 210 dias.
-- Pipeline Python para geração, scoring, fechamento mensal e relatórios.
-- Base SQLite e arquivos CSV em `data/processed/`.
-- Dashboard Streamlit com visão executiva e diagnósticos por funil, canal, campanha, segmento e produto.
-- IA consultora rule-based, sem API externa.
-- Consultor de gaps com evidências, hipóteses, validação e recomendações.
-- Action Tracker com responsáveis, prioridade, impacto esperado e métrica de acompanhamento.
-- Recomendações de experimentos com hipótese, métrica primária e critério mínimo de sucesso.
-- Auditorias textual e especialista.
-- Testes automatizados.
-
-## Principais métricas
-CAC, CPL, ROI, ROAS, LTV/CAC, payback, receita líquida, lead para matrícula, MQL rate, show-up rate, receita por participante, tempo de primeira resposta, ativação, engajamento, proxy de retenção, oportunidade de expansão e meta versus realizado.
-
-## Fechamento mensal
-O módulo `src/monthly_closing.py` gera:
-- `performance_history.csv`
-- `performance_targets.csv`
-- `monthly_closing.csv`
-- `variation_justifications.csv`
-
-Ele calcula realizado contra meta, variação absoluta, variação percentual, variação contra mês anterior, status da meta, status do fechamento, principal driver provável e justificativa do analista.
-
-## Camada de IA consultora
-`src/ai_consultant.py` lê métricas, gaps, fechamento mensal, justificativas, plano de ação e experimentos. A saída fica em `docs/ai_consultant_analysis.md`.
-
-A análise inclui:
-- veredito executivo;
-- principais achados;
-- decisões recomendadas;
-- gaps críticos;
-- hipóteses e evidências ausentes;
-- perguntas para liderança;
-- plano de 30 dias;
-- Action Plan Tracker;
-- experimentos recomendados.
-
-## Lógica de priorização de leads
-`src/lead_scoring.py` aplica score rule-based de 0 a 100 usando intenção, engajamento, qualidade do canal, idioma, objetivo declarado, interação CRM, presença em aula, urgência de atendimento e conversão histórica por segmento.
-
-Tiers:
-- P1: score >= 80
-- P2: score >= 60
-- P3: score >= 40
-- nurture: abaixo de 40
-
-## Como rodar
 ```bash
-python src/generate_data.py
-python src/lead_scoring.py
-python src/monthly_closing.py
-python src/consultant_gap_finder.py
-python src/action_tracker.py
-python src/experiment_recommendations.py
-python src/ai_consultant.py
-python src/data_quality.py
-python src/reports.py
-python -m compileall src app
-python -m pytest
-python scripts/text_quality_audit.py
-python scripts/specialist_audit.py
-python scripts/run_streamlit_local.py
+python -m uvicorn api.main:app --reload
 ```
 
-Dashboard local:
-- padrão: [http://localhost:8501](http://localhost:8501)
-- alternativa: defina `STREAMLIT_PORT` antes de rodar o launcher.
+- Dashboard: [localhost:8501](http://localhost:8501)
+- API: [localhost:8000](http://localhost:8000)
+- OpenAPI: [localhost:8000/docs](http://localhost:8000/docs)
+- Header exigido nos endpoints privados: `X-Tenant-ID: lumina_br`
+
+Alternativa com containers:
+
+```bash
+docker compose up --build
+```
 
 ## Estrutura
+
 ```text
-app/
-src/
-data/processed/
-data/database/
-docs/
-tests/
-scripts/
-slides/
-README.md
-requirements.txt
+api/          FastAPI e contratos HTTP
+app/          dashboard Streamlit e páginas de governança
+dbt/          staging, marts, testes e RLS demonstrativa
+docs/         arquitetura, metodologias, auditorias e limitações
+scripts/      pipeline e auditorias executáveis
+src/          regras de negócio e modelos analíticos
+tests/        testes unitários, de integração e reconciliação
 ```
 
 ## Aviso sobre dados e privacidade
-Todos os dados são sintéticos. Não há dados pessoais reais, dados sensíveis ou APIs externas. IDs de lead, aluno, campanha e creator são fictícios.
 
-Este projeto é apenas para portfólio, estudo e demonstração. Em produção, uma solução semelhante exigiria controles de LGPD e privacidade, incluindo consentimento, minimização, controle de acesso, mascaramento, retenção, auditoria, documentação de fontes e lineage básico.
+Todos os dados são sintéticos. O repositório não contém dados pessoais reais,
+informações sensíveis ou integrações com APIs externas. Consulte a
+[nota de privacidade](docs/data_privacy_note.md).
 
-## Limitações
-- LTV é estimado e sintético.
-- Atribuição creator-led é assistida, não causal.
-- As recomendações são hipóteses de negócio e precisam de validação.
-- Custos fixos, margem real por plano e cohorts longos não estão conectados a sistemas reais.
+## Governança analítica
 
-## Decisões recomendadas
-1. Rebalancear investimento de canais de volume puro para canais com melhor LTV/CAC.
-2. Implantar SLA P1 e roteamento de leads quentes antes de filas genéricas.
-3. Otimizar show-up de aulas gratuitas antes de aumentar investimento em eventos.
-4. Medir creators por receita assistida e aluno ativado, não apenas por leads.
-5. Usar o fechamento mensal para separar crescimento saudável de crescimento comprado com piora de CAC.
+- Atribuição distribui crédito; não comprova incrementalidade.
+- Machine Learning é preditivo; não afirma causa raiz.
+- Recomendações separam evidência, hipótese, impacto, risco e validação.
+- Dados reais, APIs externas e informações pessoais não são utilizados.
+- O sistema é um case local de portfólio, não uma aplicação pronta para produção regulada.
 
-## Stack técnica
-Python, pandas, numpy, SQLite, Plotly, Streamlit e pytest.
+## Documentação
 
-## O que este case demonstra
-Raciocínio executivo em Revenue Analytics, governança de receita, diagnóstico de funil, CRM/Sales Ops, qualidade de dados, ativação de produto, IA rule-based responsável e comunicação consultiva para liderança.
+| Tema | Documento |
+|---|---|
+| Auditoria independente | [structural_validation_report.md](docs/structural_validation_report.md) |
+| Validação pós-remediação | [post_remediation_validation.md](docs/post_remediation_validation.md) |
+| Catálogo de métricas | [metric_catalog.md](docs/metric_catalog.md) |
+| Machine Learning | [ml_methodology.md](docs/ml_methodology.md) |
+| Customer Success | [customer_success_methodology.md](docs/customer_success_methodology.md) |
+| Atribuição | [attribution_methodology.md](docs/attribution_methodology.md) |
+| Experimentação | [experimentation_methodology.md](docs/experimentation_methodology.md) |
+| Identidade | [identity_methodology.md](docs/identity_methodology.md) |
+| Segurança e LGPD | [security_lgpd.md](docs/security_lgpd.md) |
+| Limitações | [limitations.md](docs/limitations.md) |
+
+## Stack
+
+Python, pandas, NumPy, scikit-learn, FastAPI, Streamlit, Plotly, SQLite,
+PostgreSQL, dbt, Docker e pytest.
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
