@@ -1,7 +1,7 @@
 # Resumo do Plano de Ação
 
 ## Resumo das ações
-Foram geradas 13 ações mensuráveis a partir dos gaps consultivos e das variações relevantes de fechamento.
+Foram geradas 14 ações mensuráveis a partir dos gaps consultivos e das variações relevantes de fechamento.
 
 ## Ações críticas
 - act_0001: Reduzir verba marginal em Paid Social e mover teste para Search, Referral e CRM. Responsável: Head de Marketing ou Líder de Growth. Métrica: CAC por canal e matrícula ativada.
@@ -12,18 +12,19 @@ Foram geradas 13 ações mensuráveis a partir dos gaps consultivos e das varia�
 - act_0010: Roteamento por score e capacidade diária. Responsável: Head Comercial. Métrica: MQL to contacted.
 
 ## Ações por área
+- Organic / Content: 3
 - Paid Media: 2
 - Sales: 2
-- Organic / Content: 2
-- Product: 2
 - Sales Ops: 1
 - CRM / Lifecycle: 1
 - Creator / Influencer: 1
 - Finance / Revenue + Paid Media: 1
+- Product: 1
 - Data / Tracking: 1
+- Mixed / Cross-functional: 1
 
 ## Ações por status
-- not_started: 7
+- not_started: 8
 - in_progress: 6
 
 ## Métricas de acompanhamento

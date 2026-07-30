@@ -1,6 +1,6 @@
 # Text Quality Audit Report
 
-Arquivos analisados: 43
+Arquivos analisados: 93
 
 Nenhum problema encontrado.
 

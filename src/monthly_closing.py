@@ -330,7 +330,7 @@ def build_justifications(close):
                 "action_taken": "Rebalancear investimento, revisar SLA comercial e acompanhar conversão de aula gratuita para matrícula.",
                 "owner": owners[metric],
                 "follow_up_metric": "receita líquida, CAC, conversão por etapa e ativação em 7 dias",
-                "created_at": pd.Timestamp.now().date(),
+                "created_at": pd.Timestamp("2026-06-30").date(),
             }
             item.update(classify_variation_problem({
                 **row.to_dict(),

@@ -1,0 +1,198 @@
+[
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 1,
+    "component": "src/generate_data.py",
+    "duration_seconds": 53.597,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Dados sint�ticos gerados: 730 dias, 96788 leads, 10174 matr�culas",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 2,
+    "component": "src/ingestion.py",
+    "duration_seconds": 7.272,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Ingest�o conclu�da: 4 fontes",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 3,
+    "component": "src/financial_model.py",
+    "duration_seconds": 2.315,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Ledger financeiro gerado: 10174 pedidos",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 4,
+    "component": "src/identity_resolution.py",
+    "duration_seconds": 9.185,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Identidade resolvida: 106466 registros; cobertura 100.0%",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 5,
+    "component": "src/attribution.py",
+    "duration_seconds": 31.658,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Atribui��o gerada: 27979 touchpoints; 6/6 modelos reconciliados",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 6,
+    "component": "src/lead_scoring.py",
+    "duration_seconds": 7.08,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Lead scoring atualizado: 96788 leads",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 7,
+    "component": "src/monthly_closing.py",
+    "duration_seconds": 7.593,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Fechamento mensal gerado: 24 meses",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 8,
+    "component": "src/revenue_decomposition.py",
+    "duration_seconds": 0.944,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Decomposi��o conclu�da: res�duo R$ -0.00",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 9,
+    "component": "src/cohort_survival.py",
+    "duration_seconds": 0.918,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Sobreviv�ncia por coorte conclu�da: 109 pontos.",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 10,
+    "component": "src/forecasting.py",
+    "duration_seconds": 0.906,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Forecast gerado: 6 meses; modelo selecionado: seasonal_scaled",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 11,
+    "component": "src/experimentation.py",
+    "duration_seconds": 0.797,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Experimentos analisados: 3",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 12,
+    "component": "src/ml_models.py",
+    "duration_seconds": 4.695,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "ML conclu�do: 4 modelos validados.",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 13,
+    "component": "src/consultant_gap_finder.py",
+    "duration_seconds": 1.4,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Gaps gerados: 12",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 14,
+    "component": "src/action_tracker.py",
+    "duration_seconds": 0.859,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Action tracker gerado: 14 a��es",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 15,
+    "component": "src/experiment_recommendations.py",
+    "duration_seconds": 0.871,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Experimentos recomendados: 6",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 16,
+    "component": "src/ai_consultant.py",
+    "duration_seconds": 0.843,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "An�lise rule-based gerada",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 17,
+    "component": "src/data_quality.py",
+    "duration_seconds": 2.565,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Data quality gerado: 65 checks, 0 falhas",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 18,
+    "component": "src/data_trust.py",
+    "duration_seconds": 0.835,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Data Trust Score: 99.4",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "step": 19,
+    "component": "src/reports.py",
+    "duration_seconds": 0.86,
+    "status": "success",
+    "return_code": 0,
+    "stdout": "Documenta��o executiva gerada",
+    "stderr": ""
+  },
+  {
+    "batch_id": "batch_20260630_full",
+    "status": "success",
+    "total_duration_seconds": 135.191,
+    "steps_completed": 19
+  }
+]

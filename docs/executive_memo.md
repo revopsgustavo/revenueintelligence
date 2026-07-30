@@ -4,8 +4,8 @@
 A EdTech precisa crescer receita sem confundir volume barato de leads com aquisição eficiente de alunos ativados.
 
 ## Evidências
-- Receita líquida no último mês: R$ 224.724,20.
-- CAC no último mês: R$ 1.610,34.
+- Receita líquida no último mês: R$ 655.877,91.
+- CAC no último mês: R$ 381,82.
 - Há 6 gaps críticos ou de alta severidade no log consultivo.
 
 ## Risco de negócio

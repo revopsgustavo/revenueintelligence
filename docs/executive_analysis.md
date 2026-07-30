@@ -4,8 +4,8 @@
 Os dados sugerem oportunidade de crescer receita com mais eficiência ao priorizar canais de maior intenção, corrigir gargalos de presença em eventos e reduzir atraso em leads P1.
 
 ## Principais achados
-- Receita líquida no último mês: R$ 224.724,20.
-- CAC no último mês: R$ 1.610,34.
+- Receita líquida no último mês: R$ 655.877,91.
+- CAC no último mês: R$ 381,82.
 - Status de receita: behind.
 - Gaps críticos abertos: 6.
 

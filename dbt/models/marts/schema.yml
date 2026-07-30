@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: mart_financial_ledger
+    description: Uma linha por tenant e mês de reconhecimento.
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: revenue_month
+        tests: [not_null]
+  - name: mart_attribution
+    description: Uma linha por tenant, modelo de atribuição e canal.
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: model
+        tests: [not_null]

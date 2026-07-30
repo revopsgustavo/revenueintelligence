@@ -3,4 +3,13 @@ __pycache__/
 .streamlit/
 data/processed/*.csv
 data/database/*.db
+data/raw/
+data/models/*.joblib
 *.log
+.api_deps/
+.dbt_deps/
+.ml_runtime/
+.ui_runtime/
+dbt/target/
+dbt/logs/
+dbt/.user.yml

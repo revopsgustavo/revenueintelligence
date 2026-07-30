@@ -37,7 +37,7 @@ GOALS = ["carreira internacional", "migracao", "entrevista em ingles", "viagem",
 SEGMENTS = ["profissionais em crescimento", "universitarios", "migracao e carreira", "viagem premium", "iniciantes mobile"]
 
 
-def date_range(days=210):
+def date_range(days=730):
     end = datetime(2026, 6, 30).date()
     start = end - timedelta(days=days - 1)
     return pd.date_range(start, end, freq="D")
@@ -47,9 +47,11 @@ def make_campaigns(dates):
     rows = []
     idx = 1
     for channel in CHANNELS:
-        for n in range(3):
-            start = dates[max(0, n * 38 + random.randint(0, 8))].date()
-            end = min(dates[-1].date(), start + timedelta(days=random.randint(75, 150)))
+        # Oito ondas distribuídas na janela mantêm cobertura contínua dos 24 meses.
+        for n in range(8):
+            start_idx = min(len(dates) - 1, n * 90 + random.randint(0, 8))
+            start = dates[start_idx].date()
+            end = min(dates[-1].date(), start + timedelta(days=random.randint(105, 140)))
             budget = CHANNEL_RULES[channel]["spend"] * (end - start).days * random.uniform(0.75, 1.2)
             rows.append({
                 "campaign_id": f"cmp_{idx:03d}",
@@ -78,14 +80,15 @@ def make_daily_spend(campaigns, dates):
             spend = max(0, np.random.normal(rule["spend"], rule["spend"] * 0.22) * month_factor * paid_social_pressure)
             impressions = int(spend * random.uniform(5, 14) + random.randint(250, 1200))
             clicks = int(impressions * max(0.002, np.random.normal(rule["ctr"], rule["ctr"] * 0.25)))
-            leads = int(clicks * max(0.01, np.random.normal(rule["cvr"], rule["cvr"] * 0.2)))
+            customer_growth_factor = 1.20 if d >= pd.Timestamp("2025-07-01") else 1.0
+            leads = int(clicks * max(0.01, np.random.normal(rule["cvr"], rule["cvr"] * 0.2)) * customer_growth_factor)
             rows.append({
                 "date": d.date(),
                 "campaign_id": c.campaign_id,
                 "channel": c.channel,
                 "impressions": impressions,
                 "clicks": clicks,
-                "leads": max(0, min(leads, 24)),
+                "leads": max(0, min(leads, 32 if customer_growth_factor > 1 else 24)),
                 "spend": round(spend, 2),
             })
     return pd.DataFrame(rows)
@@ -213,7 +216,11 @@ def make_funnel_and_sales(leads):
         if lead.first_response_minutes > 240 and lead.priority_tier == "P1":
             enroll_prob -= 0.06
         enrolled = random.random() < max(0.01, min(0.35, enroll_prob))
-        enrollment_date = maybe_date(trial_attended if pd.notna(trial_attended) else contacted, 4, 1.0) if enrolled else pd.NaT
+        # Uma matrícula precisa de timestamp mesmo quando o contato intermediário
+        # está ausente; nesse caso a data do lead é a referência auditável.
+        conversion_base = trial_attended if pd.notna(trial_attended) else contacted
+        conversion_base = created_at if pd.isna(conversion_base) else conversion_base
+        enrollment_date = maybe_date(conversion_base, 4, 1.0) if enrolled else pd.NaT
         activation = maybe_date(enrollment_date, 3, 0.84 if pd.notna(enrollment_date) else 0)
         lost = pd.NaT if enrolled else maybe_date(created_at, 12, 0.55)
         stage = "activated" if pd.notna(activation) else "enrolled" if enrolled else "lost" if pd.notna(lost) else "contacted"
@@ -258,8 +265,10 @@ def make_funnel_and_sales(leads):
             })
         if enrolled:
             ltv = max(1200, np.random.normal(rule["ltv"], 550))
-            ticket = random.choice([1497, 1897, 2497, 2997, 3997])
-            discount = random.choice([0, 0.05, 0.1, 0.15])
+            second_year = pd.Timestamp(enrollment_date) >= pd.Timestamp("2025-07-01")
+            ticket_factor = 0.80 if second_year else 1.0
+            ticket = round(random.choice([1497, 1897, 2497, 2997, 3997]) * ticket_factor, 2)
+            discount = random.choice([0, 0.05, 0.1, 0.15]) + (0.02 if second_year else 0)
             net = ticket * (1 - discount)
             enroll_rows.append({
                 "enrollment_id": f"enr_{len(enroll_rows) + 1:06d}",
@@ -283,14 +292,21 @@ def make_students(enrollments, leads):
     for i, enr in enrollments.iterrows():
         student_id = f"stu_{i + 1:06d}"
         lead = lead_map[enr.lead_id]
-        active = random.random() < 0.86
-        churn = round(np.clip(np.random.normal(34 if active else 68, 18), 0, 100), 1)
-        months_active = random.randint(1, 8)
         first_login_delay = max(0, int(np.random.exponential(2)))
         first_class_delay = first_login_delay + max(0, int(np.random.exponential(3)))
         classes_7d = max(0, int(np.random.normal(4.2 if first_class_delay <= 4 else 1.7, 1.8)))
         sessions_7d = max(0, int(np.random.normal(8.5 if first_login_delay <= 2 else 3.0, 3.0)))
         community = max(0, int(np.random.normal(2.8, 2.2)))
+        # O desfecho é sorteado depois dos sinais iniciais. Assim, onboarding pode
+        # predizer retenção sem ter sido fabricado a partir do status final.
+        retention_logit = (
+            1.15 - 0.16 * first_login_delay - 0.10 * first_class_delay
+            + 0.12 * classes_7d + 0.035 * sessions_7d + 0.025 * community
+        )
+        retention_probability = 1 / (1 + np.exp(-retention_logit))
+        active = random.random() < retention_probability
+        churn = round(np.clip(np.random.normal(34 if active else 68, 18), 0, 100), 1)
+        months_active = random.randint(1, 8)
         act_status = "activated" if first_class_delay <= 7 and classes_7d >= 2 else "late_onboarding"
         students.append({
             "student_id": student_id,
@@ -369,6 +385,11 @@ def main():
     for name, df in tables.items():
         save_csv(df, f"{name}.csv")
     write_sqlite(tables)
+    try:
+        from .customer_success import generate_customer_success_data
+    except ImportError:
+        from customer_success import generate_customer_success_data
+    generate_customer_success_data()
     print(f"Dados sintéticos gerados: {len(dates)} dias, {len(leads)} leads, {len(enrollments)} matrículas")
 
 

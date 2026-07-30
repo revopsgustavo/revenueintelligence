@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: enrollments
+      - name: financial_ledger
+      - name: revenue_attribution
+models:
+  - name: stg_enrollments
+    columns:
+      - name: tenant_id
+        tests: [not_null]

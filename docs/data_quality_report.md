@@ -7,7 +7,7 @@ A análise trata qualidade como risco de receita, não como checklist técnico.
 - required_fields em daily_marketing_spend.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
 - required_nulls em daily_marketing_spend.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
 - required_fields em leads.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
-- required_nulls em leads.csv: warn (190). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_nulls em leads.csv: warn (664). Impacto: Nulos podem afetar roteamento, metas e atribuição.
 - required_fields em funnel_events.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
 - required_nulls em funnel_events.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
 - required_fields em enrollments.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
@@ -18,10 +18,46 @@ A análise trata qualidade como risco de receita, não como checklist técnico.
 - required_nulls em monthly_closing.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
 - required_fields em variation_justifications.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
 - required_nulls em variation_justifications.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em customer_accounts.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em customer_accounts.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em onboarding.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em onboarding.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em cs_product_usage.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em cs_product_usage.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em support_events.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em support_events.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em health_score_history.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em health_score_history.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em renewals.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em renewals.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em cs_expansions.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em cs_expansions.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em churn_events.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em churn_events.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em cs_capacity.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em cs_capacity.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em cs_alerts.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em cs_alerts.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em financial_ledger.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em financial_ledger.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em financial_reconciliation.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em financial_reconciliation.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em identity_map.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em identity_map.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em identity_metrics.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em identity_metrics.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em marketing_touchpoints.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em marketing_touchpoints.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em attribution_reconciliation.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em attribution_reconciliation.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
+- required_fields em experiment_results.csv: pass (0). Impacto: Campos ausentes reduzem confiança em CAC, receita e fechamento.
+- required_nulls em experiment_results.csv: pass (0). Impacto: Nulos podem afetar roteamento, metas e atribuição.
 - leads_without_campaign em leads.csv: pass (0). Impacto: Afeta ROI e atribuição.
-- leads_without_owner em leads.csv: warn (190). Impacto: Pode gerar perda de receita por SLA.
+- leads_without_owner em leads.csv: warn (664). Impacto: Pode gerar perda de receita por SLA.
 - inconsistent_funnel em funnel_events.csv: pass (0). Impacto: Quebra leitura de conversão.
 - enrollment_without_lead em enrollments.csv: pass (0). Impacto: Afeta CAC e origem de receita.
+- enrollment_without_date em enrollments.csv: pass (0). Impacto: Invalida coortes, receita por período e payback.
+- synthetic_period_coverage em leads.csv: pass (0). Impacto: Janela curta invalida comparações de 24 meses, sazonalidade e coortes.
 - spend_without_campaign_id em daily_marketing_spend.csv: pass (0). Impacto: Afeta ROAS.
 - negative_values em all: pass (0). Impacto: Pode distorcer métricas financeiras.
 - duplicates em core_ids: pass (0). Impacto: Afeta contagem executiva.
@@ -29,3 +65,5 @@ A análise trata qualidade como risco de receita, não como checklist técnico.
 - monthly_closing_without_month em monthly_closing.csv: pass (0). Impacto: Bloqueia fechamento.
 - variation_without_actual em variation_justifications.csv: pass (0). Impacto: Enfraquece justificativa.
 - justification_without_metric em variation_justifications.csv: pass (0). Impacto: Dificulta decisão.
+- financial_reconciliation em financial_reconciliation.csv: pass (0). Impacto: Divergência financeira invalida receita, margem e caixa.
+- attribution_reconciliation em attribution_reconciliation.csv: pass (0). Impacto: Crédito não reconciliado distorce decisão de mídia.

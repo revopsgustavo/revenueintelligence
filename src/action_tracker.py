@@ -106,7 +106,7 @@ def write_summary(actions):
 def generate_action_tracker():
     gaps = read_csv("consultant_gap_log.csv")
     justifications = read_csv("variation_justifications.csv")
-    start_date = pd.Timestamp.today().normalize()
+    start_date = pd.Timestamp("2026-06-30")
     rows = build_gap_actions(gaps, start_date)
     rows.extend(build_variation_actions(justifications, len(rows) + 1, start_date))
     actions = pd.DataFrame(rows)

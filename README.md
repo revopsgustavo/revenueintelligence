@@ -1,4 +1,56 @@
-# EdTech Revenue Growth Analytics
+# Revenue Intelligence Operating System
+
+Case end-to-end, sintético e auditável da **Lumina Digital**, empresa brasileira fictícia de educação online. O sistema integra aquisição, CRM, receita, lifecycle, planejamento, qualidade e recomendações executivas em uma camada determinística de Revenue Intelligence.
+
+## Início rápido
+
+```powershell
+python src/generate_data.py
+python src/consultant_gap_finder.py
+python src/ai_consultant.py
+python src/data_quality.py
+python src/reports.py
+python -m compileall src app api
+python -m pytest
+python -m uvicorn api.main:app --reload
+python -m streamlit run app/streamlit_app.py
+```
+
+Também é possível executar `make all`, `python scripts/run_pipeline.py` ou `docker compose up`. A API expõe documentação automática em `/docs`; o dashboard abre em [http://localhost:8501](http://localhost:8501). Endpoints não públicos exigem o cabeçalho `X-Tenant-ID: lumina_br`.
+
+## Arquitetura e governança
+
+O fluxo local usa CSV e SQLite para reprodutibilidade; Docker Compose disponibiliza PostgreSQL,
+API e dashboard com health checks e volume persistente. A IA consultiva funciona em modo mock
+rule-based e sem API externa. Três modelos de ML locais e supervisionados apoiam priorização
+de churn, renovação e expansão, com holdout temporal, calibração e registry. O challenger de
+reembolso foi rejeitado por falta de sinal discriminatório.
+Recomendações incluem evidência, hipótese, risco e método de validação. Consulte
+`docs/architecture.md`, `docs/metric_catalog.md`, `docs/ml_methodology.md` e `docs/final_audit.md`.
+
+## Customer Success Intelligence
+
+A página multipage `Customer Success Intelligence` integra onboarding, ativação, adoção, health score, churn, renovação, expansão, reativação, suporte, custo de servir, capacidade e alertas. O `AI Customer Success Analyst` usa somente funções autorizadas e não executa SQL ou escrita. A metodologia completa está em `docs/customer_success_methodology.md`.
+
+## Auditoria estrutural
+
+A validação V2 classificou o case local como **nível especialista, nota 9,0/10**, após remediação de ingestão,
+finanças, identidade, atribuição, experimentação, forecast, Data Trust, API e segurança.
+O relatório original de 5,1/10 foi preservado como histórico.
+Consulte `docs/expert_validation_v2.md`, `docs/structural_validation_report.md` e `docs/remediation_plan.md`.
+
+## Camadas profissionais adicionadas
+
+- ingestão idempotente com contratos, watermark, payload hash e auditoria;
+- ledger financeiro reconciliado entre pedido, pagamento, caixa, reconhecimento e contribuição;
+- resolução determinística de identidade com golden truth sintética;
+- seis modelos de atribuição reconciliados;
+- experimentos executados com SRM, efeito, intervalo e decisão econômica;
+- forecast que compara quatro métodos em backtest temporal;
+- três modelos preditivos validados e um challenger rejeitado, com baseline, prevenção de leakage, métricas por segmento, explicabilidade e versionamento;
+- Data Trust Score com cap para falha crítica;
+- serviço semântico compartilhado pela API e pela página Revenue Governance;
+- Dockerfile não-root, RLS demonstrativo e teste multi-tenant.
 
 ## Resumo executivo
 Case sintético de Marketing Analytics e Revenue Analytics para uma EdTech digital de idiomas. O projeto conecta campanhas, creators, aulas gratuitas, CRM/WhatsApp, vendas, ativação, engajamento, retenção e expansão para apoiar decisões de investimento, corte, priorização comercial e governança de receita.

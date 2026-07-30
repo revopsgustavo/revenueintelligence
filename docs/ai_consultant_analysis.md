@@ -53,23 +53,23 @@ Os dados sugerem que a EdTech tem alavancas claras de crescimento, mas a eficiê
 - CAC, LTV/CAC, lead to enrollment, show-up rate, P1 SLA, activation rate, retention proxy e expansion revenue.
 
 ## Historical Performance and Monthly Variation
-- Qual mês teve maior crescimento de receita? 2026-01.
-- Qual mês teve piora de CAC? 2026-05.
-- A variação parece pontual ou tendência? há indícios de tendência.
+- Qual mês teve maior crescimento de receita? 2025-07.
+- Qual mês teve piora de CAC? 2025-05.
+- A variação parece pontual ou tendência? parece parcialmente pontual e precisa ser validado.
 
 ## Target vs Actual Closing
 - Qual mês ficou mais distante da meta? 2026-04.
-- Qual canal mais explicou a variação? A evidência disponível aponta para sinal de falha no onboarding e ativação inicial.
+- Qual canal mais explicou a variação? A evidência disponível aponta para variação distribuída entre mix de canal, conversão e ticket.
 - Qual métrica mais merece atenção? CAC e conversão de lead para matrícula.
-- O resultado acima da meta foi saudável ou comprado com CAC pior? os dados sugerem crescimento mais saudável.
+- O resultado acima da meta foi saudável ou comprado com CAC pior? os dados sugerem crescimento parcialmente comprado com CAC pior.
 - Qual ação deve ser acompanhada no próximo fechamento? Rebalanceamento de verba e SLA P1 com leitura de matrícula ativada.
 
 ## Business Area Diagnosis
-- A evidência disponível sugere que a área mais relacionada à variação negativa é Product.
-- A evidência disponível sugere que a área mais relacionada à variação positiva é Product.
-- O principal ponto de investigação deveria estar em activation_gap, validando se o problema é de aquisição, conversão, ativação, retenção, dados ou eficiência financeira.
-- Quem deveria liderar a investigação: Head de Produto ou Head de CX.
-- O ritual recomendado para tratar o tema é Product and CX Review.
+- A evidência disponível sugere que a área mais relacionada à variação negativa é Mixed / Cross-functional.
+- A evidência disponível sugere que a área mais relacionada à variação positiva é Mixed / Cross-functional.
+- O principal ponto de investigação deveria estar em mixed_driver, validando se o problema é de aquisição, conversão, ativação, retenção, dados ou eficiência financeira.
+- Quem deveria liderar a investigação: Revenue Leadership.
+- O ritual recomendado para tratar o tema é Monthly Business Review.
 - A métrica a acompanhar no próximo ciclo é receita líquida, CAC, conversão por etapa e ativação em 7 dias.
 - A hipótese precisa ser validada com cohort por canal, SLA comercial, qualidade de lead, ativação D7 e leitura financeira antes de qualquer decisão estrutural.
 
@@ -96,21 +96,21 @@ Os dados sugerem que a EdTech tem alavancas claras de crescimento, mas a eficiê
 - O critério mínimo de sucesso seria: Aumentar conversão P1 em 10% e reduzir mediana de resposta para menos de 15 minutos.
 - Risco: Pode deslocar capacidade comercial de leads nurture.. Prazo sugerido: 14 dias.
 - Não deve ser tratado como causa confirmada antes do teste.
-### exp_0003 - Onboarding D0-D7 com nudges
-- O experimento sugerido ajudaria a validar: A hipótese a testar é que nudges de onboarding e agendamento da primeira aula reduzem atraso até ativação.
-- Área responsável: Product and CX. Métrica primária: activation_rate.
-- O critério mínimo de sucesso seria: Aumentar activation_rate em 8% e reduzir days_to_first_class em 1 dia.
-- Risco: Pode aumentar mensagens sem melhorar valor percebido.. Prazo sugerido: 28 dias.
-- Não deve ser tratado como causa confirmada antes do teste.
-### exp_0004 - Lembrete de evento por intenção
+### exp_0003 - Lembrete de evento por intenção
 - O experimento sugerido ajudaria a validar: A hipótese a testar é que lembrete WhatsApp com promessa específica aumenta presença em aula gratuita.
 - Área responsável: Growth Ops. Métrica primária: show_up_rate.
 - O critério mínimo de sucesso seria: Aumentar show_up_rate em 10% e manter conversão para matrícula.
 - Risco: Mensagem pode atrair presença pouco qualificada se a promessa for ampla.. Prazo sugerido: 14 dias.
 - Não deve ser tratado como causa confirmada antes do teste.
-### exp_0005 - Régua WhatsApp pós-aula
+### exp_0004 - Régua WhatsApp pós-aula
 - O experimento sugerido ajudaria a validar: A hipótese a testar é que cadência baseada em presença e resposta recupera leads quentes com payback melhor.
 - Área responsável: CRM. Métrica primária: reactivation conversion.
 - O critério mínimo de sucesso seria: Gerar conversão de recuperação acima de 6% sem aumentar opt-out.
 - Risco: Excesso de contato pode reduzir resposta futura.. Prazo sugerido: 21 dias.
+- Não deve ser tratado como causa confirmada antes do teste.
+### exp_0005 - CTA creator para diagnóstico
+- O experimento sugerido ajudaria a validar: A hipótese a testar é que creators com CTA para aula diagnóstica geram menos volume, mas maior matrícula ativada.
+- Área responsável: Creator-led Growth. Métrica primária: content to enrollment assisted conversion.
+- O critério mínimo de sucesso seria: Aumentar conversão assistida em 8% com queda de leads menor que 20%.
+- Risco: Pode reduzir alcance se o CTA ficar muito transacional.. Prazo sugerido: 21 dias.
 - Não deve ser tratado como causa confirmada antes do teste.

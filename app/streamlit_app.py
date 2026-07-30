@@ -19,7 +19,7 @@ from monthly_closing import main as generate_monthly_closing
 from reports import generate_reports
 from utils import PROCESSED, brl, br_multiple, br_number, br_pct, safe_div
 
-st.set_page_config(page_title="EdTech Revenue Growth Analytics", layout="wide")
+st.set_page_config(page_title="Lumina Revenue Intelligence OS", layout="wide")
 st.markdown(
     """
     <style>
@@ -39,8 +39,8 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.title("EdTech Revenue Growth Analytics")
-st.caption("Dashboard executivo para análise de funil, eficiência de canais, CAC, LTV/CAC, conversão e oportunidades de receita.")
+st.title("Lumina Digital | Revenue Intelligence OS")
+st.caption("Cockpit executivo para receita, margem, funil, CAC, LTV/CAC, lifecycle, confiança dos dados e decisões.")
 
 
 @st.cache_data
